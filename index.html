@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#113d33">
+  <title>A little birthday surprise</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main class="app" id="app">
+    <section class="screen lock-screen active" data-screen="0" aria-labelledby="lock-title">
+      <div class="lock-photo photo-frame">
+        <img src="assets/memory-01.png" alt="A cherished family memory">
+        <span class="tape tape-one" aria-hidden="true"></span>
+        <span class="photo-note">where our story began</span>
+      </div>
+
+      <div class="lock-panel">
+        <p class="eyebrow">A private little celebration</p>
+        <h1 id="lock-title">Only you know<br>the magic number.</h1>
+        <div class="pin-display" id="pinDisplay" aria-label="Passcode, 0 of 4 digits entered">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <p class="pin-message" id="pinMessage" aria-live="polite">Enter the four-digit passcode</p>
+        <div class="keypad" aria-label="Numeric keypad">
+          <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+          <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+          <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+          <button class="key-clear" data-key="clear" aria-label="Clear">C</button><button data-key="0">0</button><button class="key-back" data-key="back" aria-label="Delete last digit">⌫</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen intro-screen" data-screen="1" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="eyebrow">June 30 · your day</p>
+        <h2 id="intro-title">Happy birthday,<br><em>Bhumi Didi.</em></h2>
+        <p class="lede">Today deserves more than a card. So here is a tiny world made from memories, mischief, and a great deal of love.</p>
+        <button class="primary next-btn">Open the memories <span>→</span></button>
+      </div>
+      <div class="photo-stack" aria-label="A stack of birthday memories">
+        <figure class="stack-card card-a"><img src="assets/memory-02.png" alt="Bhumi enjoying a café moment"></figure>
+        <figure class="stack-card card-b"><img src="assets/memory-03.png" alt="A playful sibling selfie"></figure>
+        <figure class="stack-card card-c"><img src="assets/memory-04.png" alt="A festive sibling selfie"></figure>
+        <span class="doodle-heart" aria-hidden="true">♡</span>
+      </div>
+    </section>
+
+    <section class="screen memories-screen" data-screen="2" aria-labelledby="memories-title">
+      <header class="section-header">
+        <p class="eyebrow">Chapter one</p>
+        <h2 id="memories-title">Us, through the years.</h2>
+        <p>Some polished, some gloriously chaotic. Every one a keeper.</p>
+      </header>
+      <div class="memory-rail" id="memoryRail">
+        <figure><img src="assets/memory-01.png" alt="An early family photograph"><figcaption>The beginning</figcaption></figure>
+        <figure><img src="assets/memory-03.png" alt="A funny sibling selfie"><figcaption>Professional nonsense</figcaption></figure>
+        <figure><img src="assets/memory-04.png" alt="A festive sibling portrait"><figcaption>Festive favourites</figcaption></figure>
+        <figure><img src="assets/memory-05.png" alt="A sibling photograph on the water"><figcaption>Out in the world</figcaption></figure>
+        <figure><img src="assets/memory-06.png" alt="A colourful sibling selfie"><figcaption>Colour outside the lines</figcaption></figure>
+        <figure><img src="assets/memory-07.png" alt="Bhumi with a calf"><figcaption>The gentle soul</figcaption></figure>
+        <figure><img src="assets/memory-08.png" alt="A sibling portrait in festive clothes"><figcaption>Always together</figcaption></figure>
+      </div>
+      <div class="screen-actions">
+        <button class="text-btn prev-btn">← Back</button>
+        <button class="primary next-btn">There are gifts <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="screen gifts-screen" data-screen="3" aria-labelledby="gifts-title">
+      <header class="section-header centered">
+        <p class="eyebrow">Chapter two</p>
+        <h2 id="gifts-title">Four gifts. One secret.</h2>
+        <p>Tap every box. They have been waiting rather patiently.</p>
+      </header>
+      <div class="gifts" id="gifts">
+        <button class="gift" data-digit="3" aria-label="Open gift one"><span class="gift-number">01</span><span class="gift-box"><span class="lid"></span><span class="ribbon-v"></span><span class="ribbon-h"></span></span><span class="digit">3</span></button>
+        <button class="gift" data-digit="0" aria-label="Open gift two"><span class="gift-number">02</span><span class="gift-box"><span class="lid"></span><span class="ribbon-v"></span><span class="ribbon-h"></span></span><span class="digit">0</span></button>
+        <button class="gift" data-digit="0" aria-label="Open gift three"><span class="gift-number">03</span><span class="gift-box"><span class="lid"></span><span class="ribbon-v"></span><span class="ribbon-h"></span></span><span class="digit">0</span></button>
+        <button class="gift" data-digit="6" aria-label="Open gift four"><span class="gift-number">04</span><span class="gift-box"><span class="lid"></span><span class="ribbon-v"></span><span class="ribbon-h"></span></span><span class="digit">6</span></button>
+      </div>
+      <p class="gift-reveal" id="giftReveal" aria-live="polite">A familiar number is hiding here…</p>
+      <div class="screen-actions">
+        <button class="text-btn prev-btn">← Back</button>
+        <button class="primary next-btn gifts-next" disabled>Make a wish <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="screen cake-screen" data-screen="4" aria-labelledby="cake-title">
+      <div class="cake-copy">
+        <p class="eyebrow">Chapter three</p>
+        <h2 id="cake-title">Close your eyes.<br>Make it a good one.</h2>
+        <p>Tap the cake—or let the microphone hear you blow—to put out every candle.</p>
+        <div class="cake-controls">
+          <button class="primary" id="blowButton">Blow out candles</button>
+          <button class="secondary" id="micButton">Use microphone</button>
+        </div>
+        <p class="mic-status" id="micStatus" aria-live="polite"></p>
+      </div>
+      <button class="cake-wrap" id="cake" aria-label="Birthday cake with seven lit candles">
+        <span class="glow" aria-hidden="true"></span>
+        <span class="candles" aria-hidden="true">
+          <i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i>
+        </span>
+        <span class="cake-top"></span>
+        <span class="cake-tier tier-one"><i></i><i></i><i></i><i></i></span>
+        <span class="cake-tier tier-two"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="cake-shadow"></span>
+      </button>
+      <div class="screen-actions cake-actions">
+        <button class="text-btn prev-btn">← Back</button>
+        <button class="primary next-btn cake-next" disabled>One last thing <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="screen finale-screen" data-screen="5" aria-labelledby="finale-title">
+      <div class="finale-photos">
+        <figure class="finale-photo wide"><img src="assets/memory-09.png" alt="A tender childhood memory"></figure>
+        <figure class="finale-photo tall"><img src="assets/memory-10.png" alt="Bhumi at a café in Mumbai"></figure>
+      </div>
+      <article class="letter">
+        <p class="eyebrow">For my Bhumi Didi</p>
+        <h2 id="finale-title">The world is brighter with you in it.</h2>
+        <p>From our oldest memories to every adventure still ahead, I’m lucky to have you beside me. May this year bring you soft mornings, loud laughter, brave dreams, and all the love you give so freely returned to you.</p>
+        <p class="signoff">Happy birthday, always.<br><span>With all my love ♡</span></p>
+        <button class="secondary" id="replayButton">Replay the surprise</button>
+      </article>
+    </section>
+  </main>
+
+  <nav class="progress" id="progress" aria-label="Birthday story progress" hidden>
+    <button data-go="1" aria-label="Introduction" class="active"></button>
+    <button data-go="2" aria-label="Memories"></button>
+    <button data-go="3" aria-label="Gifts"></button>
+    <button data-go="4" aria-label="Cake"></button>
+    <button data-go="5" aria-label="Final message"></button>
+  </nav>
+
+  <button class="sound-toggle" id="soundToggle" aria-label="Mute music" hidden><span class="sound-bars"><i></i><i></i><i></i></span><span class="sound-label">Sound on</span></button>
+  <script src="script.js"></script>
+</body>
+</html>
